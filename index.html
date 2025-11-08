@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHECKM8 | Login</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <div class="left-panel">
+      <div class="top-logos">
+        <img src="Images/sace.png" alt="SACE Logo" class="top-logo">
+        <img src="Images/uslt.png" alt="USLT Logo" class="top-logo">
+        <img src="Images/icpep.png" alt="ICPEP Logo" class="top-logo">
+      </div>
+      <div class="mainlogo">
+        <img src="Images/checkm8 v3.1 (with bevel).png" alt="checkm8Logo" class="main-logo">
+      </div>
+      <div class="text-section">
+        <h1>CHECKM8</h1>
+        <p>
+          The web-based Attendance Monitoring System efficiently tracks and manages attendance records through a modern, responsive, and user-friendly interface.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">About Us</a>
+      </div>
+    </div>
+
+    <div class="right-panel">
+      <h2>Welcome back!</h2>
+      <p class="subtext">Login to your account by filling up the information below.</p>
+
+      <form onsubmit="redirectToDashboard(event)">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" placeholder="Enter your username" required />
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter your password" required />
+
+        <div class="form-options">
+          <div class="left">
+            <input type="checkbox" id="agree" required />
+            <label for="agree" class="agree-label">
+              I agree to <span class="terms-text">Terms and Conditions</span>
+            </label>
+          </div>
+          <div class="right">
+            <a href="#" class="forgot">Forgot Password?</a>
+          </div>
+        </div>
+
+        <button type="submit">LOGIN</button>
+
+        <p class="signup-text">
+          Don’t have an account? <a href="#">Sign up</a>
+        </p>
+      </form>
+
+      <script>
+        function redirectToDashboard(e) {
+          e.preventDefault(); // prevent form submission
+          window.location.href = "dashboard.html"; // redirect
+        }
+      </script>
+
+
+    </div>
+  </div>
+</body>
+</html>

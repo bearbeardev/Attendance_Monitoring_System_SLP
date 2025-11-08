@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHECKM8 Attendance</title>
+  <link rel="stylesheet" href="css/dstyle.css" />
+</head>
+<body>
+  <header>
+    <div class="branding">
+      <img src="Images/checkm8 v3.1 (with bevel).png" alt="checkm8logo"/>
+      <span class="logo">CHECKM8</span>
+      <span class="Line">|</span>
+      <span class="SCHOOL">NAME OF SCHOOL</span>
+    </div>
+
+    <nav>
+      <a href="dashboard.html" class="active">Dashboard</a>
+      <a href="register.html">Register</a>
+      <a href="#">About Us</a>
+      <a href="#">Settings</a>
+      <a href="index">Sign Out</a>
+    </nav>
+    <div class="profile">
+      <img src="https://via.placeholder.com/40" alt="Profile" />
+    </div>
+  </header>
+
+  <main>
+    <section class="event-table">
+      <div class="event-header">
+        <h2 class="event-title">EVENT TITLE</h2>
+
+        <div class="dropdown-bar">
+          <div class="dropdown">
+            <button class="dropbtn">TIME-OUT ⮟</button>
+            <div class="dropdown-content">
+              <a href="#">TIME-IN</a>
+              <a href="#">TIME-OUT</a>
+            </div>
+          </div>
+
+          <div class="dropdown">
+            <button class="dropbtn">AM   ⮟</button>
+            <div class="dropdown-content">
+              <a href="#">AM</a>
+              <a href="#">PM</a>
+            </div>
+          </div>
+
+          <div class="dropdown">
+            <button class="dropbtn">SELECT DATE   ⮟</button>
+            <div class="dropdown-content calendar-dropdown">
+              <label for="logTime">Select Date:</label>
+              <input type="datetime-local" id="logTime" name="logTime" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+    <section class="table">
+      <table class="datagrid">
+        <thead>
+          <tr>
+            <th>ID Number</th>
+            <th>Name</th>
+            <th>Program</th>
+            <th>Year Level</th>
+            <th>Time In</th>
+            <th>Time Out</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="7" class="empty">No records available</td></tr>
+        </tbody>
+      </table>      
+    </section>
+
+    </section>
+
+    <aside class="sidebar">
+      <div class="attendees">
+        <h3>ATTENDEES COUNT</h3>
+        <div class="time-counts">
+          <div class="time-box">
+            <h4>TIME-IN</h4>
+            <p>69</p>
+          </div>
+          <div class="time-box">
+            <h4>TIME-OUT</h4>
+            <p>69</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="student-info">
+        <h3>STUDENT INFORMATION</h3>
+        <div class="info-boxes">
+          <div class="info-box">Name: </div>
+          <div class="info-box">Program: </div>
+          <div class="info-box">ID: </div>
+        </div>
+      </div>
+
+      <div class="input-section">
+        <label for="idInput">INPUT ID NUMBER</label>
+        <input type="text" id="idInput" placeholder="Enter ID..." />
+        <div class="buttons">
+          <button class="log">LOG</button>
+        </div>
+      </div>
+
+      <div class="export-section">
+        <button class="export">EXPORT TO EXCEL</button>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    document.querySelectorAll('.dropbtn').forEach(btn => {
+      btn.addEventListener('click', e => {
+        const dropdown = e.target.closest('.dropdown');
+        dropdown.classList.toggle('show');
+        document.querySelectorAll('.dropdown').forEach(d => {
+          if (d !== dropdown) d.classList.remove('show');
+        });
+      });
+    });
+
+    window.addEventListener('click', e => {
+      if (!e.target.matches('.dropbtn')) {
+        document.querySelectorAll('.dropdown').forEach(d => d.classList.remove('show'));
+      }
+    });
+  </script>
+</body>
+</html>
